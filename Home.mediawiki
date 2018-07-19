@@ -12,4 +12,4 @@ Selecting type of maintenance to perform is just a matter of setting parameter v
 
 Last of all, and not the less, YourSqlDba makes available, through SQL Server database mail, a report on all on its activities, and reports especially on problems that may arise, it a more catching way than the usual daily maintenance reports. It also memorizes all detailed maintenance actions on each object through internal YourSqlDba database tables. It is one of its many stenghts, steemmed from the fact that SQL Server own maintenance plan are poor when it come to  problem reporting.
 
-The next question that may arise in your DBA mind is how it behaves and/or where do I get to du set up.
+The next question that may arise in your DBA mind is [[Help:Editing pages|how it behaves]] and/or where do I get to du set up.
