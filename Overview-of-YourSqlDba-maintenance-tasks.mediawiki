@@ -1,0 +1,29 @@
+== Under construction ==
+
+General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job and its associated schedule.  Logs backups are scheduled on another job every 15 minutes all across the day.  These schedules are the default setup and can be modified or splitted on a job by job basis. 
+
+{| class="wikitable" style="width: 100%;"
+| colspan="4" | == Database maintenance coverage by database groups ==
+|-
+| style="width: 20%"| '''Databases'''
+| style="width: 20%"| '''Maintenance performed'''
+| style="width: 30%"| '''Filter to include Db'''
+| style="width: 30%"| '''Filter to exclude Db'''
+|-
+|All databases  
+|SQL Server logs recycling, SQL Agent log cleanup, backup history cleanup.  Keeps 30 days of  backup history, 30 days of SQL Server logs, which are recycled each day. 
+|N/A 
+|N/A 
+|-
+|Master, Model, MsDb 
+|Old backup cleanup, complete backups, integrity check, updating optimizer statistics, intelligent index reorganization.  
+|Always included 
+|Never Excluded 
+|-
+|User databases 
+|Old backup cleanup, complete and log backups, integrity check, updating optimizer statistics, intelligent index reorganization. 
+|By default all, otherwise database name must match one of the SQL like filter, in the like list. 
+|By default none.  If specified it reduces what's left by the include filter. 
+|}
+
+for more details your can go to https://onedrive.live.com/edit.aspx?cid=12c385255443c4ed&page=view&resid=12C385255443C4ED!7080&parId=12C385255443C4ED!8355&authkey=!AHNqPfcuRy83NzA&app=OneNote

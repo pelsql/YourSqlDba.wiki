@@ -1,2 +1,0 @@
-== Under construction ==
-for more détails your can go to https://onedrive.live.com/edit.aspx?cid=12c385255443c4ed&page=view&resid=12C385255443C4ED!7080&parId=12C385255443C4ED!8355&authkey=!AHNqPfcuRy83NzA&app=OneNote
