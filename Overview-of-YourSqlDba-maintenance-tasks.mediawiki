@@ -1,9 +1,12 @@
 == Under construction ==
 
-General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job and its associated schedule.  Logs backups are scheduled on another job every 15 minutes all across the day.  These schedules are the default setup and can be modified or splitted on a job by job basis. 
+== YourSqlDba overview for DBA ==
+In a few words, YourSqlDba becomes active throught two default maintenance jobs that calls Maint.YourSqlDba_DoMaint 
+
+General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job and its associated schedule.  Logs backups are scheduled by another job every 15 minutes around the clock.  These schedules are the default setup and can be modified or splitted on a job by job basis. 
 
 {| class="wikitable" style="width: 100%;"
-| colspan="4" | == Database maintenance coverage by database groups ==
+| colspan="5" | == Database maintenance coverage by database groups ==
 |-
 | style="width: 20%"| '''Databases'''
 | style="width: 20%"| '''Maintenance performed'''
@@ -24,6 +27,47 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 |Old backup cleanup, complete and log backups, integrity check, updating optimizer statistics, intelligent index reorganization. 
 |By default all, otherwise database name must match one of the SQL like filter, in the like list. 
 |By default none.  If specified it reduces what's left by the include filter. 
+|}
+
+== Daily maintenance job overview ==
+
+{| class="wikitable" style="width: 100%;"
+| colspan="4" | == Main maintenance tasks ==
+|-
+| style="width: 30%"| '''Task done'''
+| style="width: 10%"| '''When'''
+| style="width: 30%"| '''What to expect'''
+| style="width: 30%"| '''Notes'''
+|-
+|SQL Server log recycling, backup and job history cleanup
+|Once daily when job starts
+|Starts a new SQL Server error log, archive the previous one. Keeps 30 days of backup history.
+|N/A 
+|-
+|Removal of older database files
+|Once daily at maintenance time. (1st task) 
+|Removal applies to files following YourSqlDba naming convention for full backyp and transaction log backups
+|Two separate parameters of YourSqlDba_DoMaint says how old must be full backups and log backup files
+|-
+|Integrity testing
+|Once daily at maintenance time. (2nd task) 
+|Usually performed n consecutive times with physical_only option. The number of consecutive times is specified by YourSqlDba_DoMaint parameter. Full integrity check is then performed. Full integrity checks are evenly distributed.
+|Any database reporting integrity problem is put offline, but can be brought online.
+|-
+|Update data distribution statistics
+|Once daily at maintenance time. (3nd task) 
+|Usually performed once every n days, depending on YourSqlDba_DoMaint parameter
+|Sampling is not specified for tables over 5Meg rows, and starts from 1 and grows to 30 between 100000001 to 5000. Below that a fullscan is always performed.
+|-
+|Index Reorganizaton
+|Once daily at maintenance time. (4th task) 
+|Reorganization method is either rebuild, if fragmentation is over 30% or reorg otherwise.
+|Every index is checked at every runs
+|-
+|Full backup followed by initial log backup, for each database
+|Once daily at maintenance time. (last task) 
+|Removal applies to files following YourSqlDba naming convention for full backup and transaction log backups
+|Two separate parameters of YourSqlDba_DoMaint says how old must be full backups and log backup files
 |}
 
 for more details your can go to https://onedrive.live.com/edit.aspx?cid=12c385255443c4ed&page=view&resid=12C385255443C4ED!7080&parId=12C385255443C4ED!8355&authkey=!AHNqPfcuRy83NzA&app=OneNote
