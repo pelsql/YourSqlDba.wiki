@@ -30,7 +30,7 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 |}
 
 
-{| class="wikitable" style="width: 100%;"
+{| class="wikitable" style="width: 99%;"
 | colspan="4" | == Daily main maintenance job overview ==
 |-
 | style="width: 10%"| '''Task done'''
@@ -61,7 +61,7 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 |Index Reorganizaton
 |Once daily at maintenance time. (4th task) 
 |Reorganization method is either rebuild, if fragmentation is over 30% or reorg otherwise.
-|Every index is checked at every runs
+|Every index is checked at every run
 |-
 |Full backup followed by initial log backup, for each database
 |Once daily at maintenance time. (5thlast task) 
