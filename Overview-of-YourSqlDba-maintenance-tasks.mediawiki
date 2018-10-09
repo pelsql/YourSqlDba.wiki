@@ -6,7 +6,7 @@ In a few words, YourSqlDba becomes active throught two default maintenance jobs 
 General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job and its associated schedule.  Logs backups are scheduled by another job every 15 minutes around the clock.  These schedules are the default setup and can be modified or splitted on a job by job basis. 
 
 {| class="wikitable" style="width: 100%;"
-| colspan="4" | = Database maintenance coverage by database groups =
+| colspan="4" | == Database maintenance coverage by database groups ==
 |-
 | style="width: 20%"| '''Databases'''
 | style="width: 20%"| '''Maintenance performed'''
@@ -67,7 +67,7 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 |Once daily at maintenance time. (5thlast task) 
 |Databases selected on combination of included and exclude parameter filter.
 |.Bak files named by the database name, backup date.  Ex: 
-MyDb_[2013-05-14_13h21m24_Tue]_database.Bak 
+MyDb_[2013-05-14_13h21m24_Tue]_database.Bak<br/>
 .Trn files named by the database name, backup date.  Ex: 
 MyDb_[2013-05-14_13h21m24_Tue]_logs.Trn 
 |-
