@@ -34,9 +34,9 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 {| class="wikitable" style="width: 100%;"
 | colspan="4" | == Main maintenance tasks ==
 |-
-| style="width: 30%"| '''Task done'''
+| style="width: 10%"| '''Task done'''
 | style="width: 10%"| '''When'''
-| style="width: 30%"| '''What to expect'''
+| style="width: 50%"| '''What to expect'''
 | style="width: 30%"| '''Notes'''
 |-
 |SQL Server log recycling, backup and job history cleanup
@@ -65,9 +65,47 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 |Every index is checked at every runs
 |-
 |Full backup followed by initial log backup, for each database
-|Once daily at maintenance time. (last task) 
-|Removal applies to files following YourSqlDba naming convention for full backup and transaction log backups
-|Two separate parameters of YourSqlDba_DoMaint says how old must be full backups and log backup files
+|Once daily at maintenance time. (5thlast task) 
+|Databases selected on combination of included and exclude parameter filter.
+|.Bak files named by the database name, backup date.  Ex: 
+MyDb_[2013-05-14_13h21m24_Tue]_database.Bak 
+.Trn files named by the database name, backup date.  Ex: 
+MyDb_[2013-05-14_13h21m24_Tue]_logs.Trn 
+|-
+|Error log recycling 
+|Once daily  at maintenance time|
+|Actual server log become an archive
+|YourSqlDba keeps 30 days of server logs which give 30 logs. Set by: EXEC xp_instance_regwrite N'HKEY_LOCAL_MACHINE', N'Software\Microsoft\MSSQLServer\MSSQLServer', N'NumErrorLogs', REG_DWORD, 31 
+|-
+|Log History backup
+|Once daily  at maintenance time
+|Delete stuff older that 30 days
+|YourSqlDba keeps 30 days of history  Done by: exec Msdb.dbo.sp_delete_backuphistory  
+|-
+|Mail history log
+|""
+|""
+|Done by: Exec msdb.dbo.sysmail_delete_log_sp 
+|-
+|Mail items
+|""
+|""
+|Done by: EXECUTE msdb.dbo.sysmail_delete_mailitems_sp 
+|-
+|Backup history
+|""
+|""
+|Done by: exec Msdb.dbo.sp_delete_backuphistory 
+|-
+|Job history
+|""
+|""
+|Done by: EXECUTE Msdb.dbo.sp_purge_jobhistory 
+|-
+|Maintenance History
+|""
+|""
+|Done by: EXECUTE Msdb.dbo.sp_maintplan_delete_log
 |}
 
 for more details your can go to https://onedrive.live.com/edit.aspx?cid=12c385255443c4ed&page=view&resid=12C385255443C4ED!7080&parId=12C385255443C4ED!8355&authkey=!AHNqPfcuRy83NzA&app=OneNote
