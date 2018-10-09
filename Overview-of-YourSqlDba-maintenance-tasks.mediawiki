@@ -29,6 +29,7 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 |By default none.  If specified it reduces what's left by the include filter. 
 |}
 
+The table below describes what maintenance is performed by the daily main maintenance job.
 
 {| class="wikitable" style="width: 99%;"
 | colspan="4" | == Daily main maintenance job overview ==
