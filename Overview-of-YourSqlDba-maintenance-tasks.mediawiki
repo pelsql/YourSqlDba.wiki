@@ -1,12 +1,12 @@
 == Under construction ==
 
-== YourSqlDba overview for DBA ==
+== YourSqlDba overview for DBAs ==
 In a few words, YourSqlDba becomes active throught two default maintenance jobs that calls Maint.YourSqlDba_DoMaint 
 
 General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job and its associated schedule.  Logs backups are scheduled by another job every 15 minutes around the clock.  These schedules are the default setup and can be modified or splitted on a job by job basis. 
 
 {| class="wikitable" style="width: 100%;"
-| colspan="5" | == Database maintenance coverage by database groups ==
+| colspan="4" | = Database maintenance coverage by database groups =
 |-
 | style="width: 20%"| '''Databases'''
 | style="width: 20%"| '''Maintenance performed'''
@@ -29,10 +29,9 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 |By default none.  If specified it reduces what's left by the include filter. 
 |}
 
-== Daily maintenance job overview ==
 
 {| class="wikitable" style="width: 100%;"
-| colspan="4" | == Main maintenance tasks ==
+| colspan="4" | == Daily main maintenance job overview ==
 |-
 | style="width: 10%"| '''Task done'''
 | style="width: 10%"| '''When'''
