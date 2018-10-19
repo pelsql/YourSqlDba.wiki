@@ -80,7 +80,7 @@ MyDb_[2013-05-14_13h21m24_Tue]_logs.Trn
 |Log History backup
 |Once daily  at maintenance time
 |Delete stuff older that 30 days
-|YourSqlDba keeps 30 days of history  Done by: exec Msdb.dbo.sp_delete_backuphistory  
+|YourSqlDba keeps 30 days of history  Done by: exec Msdb.dbo.sp_delete_<br/>backuphistory  
 |-
 |Mail history log
 |""
