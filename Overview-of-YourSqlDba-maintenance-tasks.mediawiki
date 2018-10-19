@@ -31,7 +31,7 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 
 The table below describes what maintenance is performed by the daily main maintenance job.
 
-{| class="wikitable" style="width: 99%;"
+{| class="wikitable" style="width: 100%; font-size: 14px;"
 | colspan="4" | == Daily main maintenance job overview ==
 |-
 | style="width: 10%"| '''Task done'''
