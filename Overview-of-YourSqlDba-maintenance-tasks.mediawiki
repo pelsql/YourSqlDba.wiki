@@ -75,12 +75,12 @@ MyDb_[2013-05-14_13h21m24_Tue]_logs.Trn
 |Error log recycling 
 |Once daily  at maintenance time|
 |Actual server log become an archive
-|YourSqlDba keeps 30 days of server logs which give 30 logs. Set by: EXEC xp_instance_regwrite N'HKEY_LOCAL_MACHINE', N'Software\Microsoft\MSSQLServer<br/>\MSSQLServer', N'NumErrorLogs', REG_DWORD, 31 
+|YourSqlDba keeps 30 days of server logs which give 30 logs. Set by: EXEC xp_instance_regwrite N'HKEY_LOCAL_MACHINE', N'Software\Microsoft\MSSQLServer\MSSQLServer', N'NumErrorLogs', REG_DWORD, 31 
 |-
 |Log History backup
 |Once daily  at maintenance time
 |Delete stuff older that 30 days
-|YourSqlDba keeps 30 days of history  Done by: exec Msdb.dbo.sp_delete_<br/>backuphistory  
+|YourSqlDba keeps 30 days of history  Done by: exec Msdb.dbo.sp_delete_backuphistory  
 |-
 |Mail history log
 |""
