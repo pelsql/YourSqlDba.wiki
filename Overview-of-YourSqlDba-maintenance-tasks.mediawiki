@@ -5,13 +5,13 @@ In a few words, YourSqlDba becomes active throught two default maintenance jobs 
 
 General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job and its associated schedule.  Logs backups are scheduled by another job every 15 minutes around the clock.  These schedules are the default setup and can be modified or splitted on a job by job basis. 
 
-{| class="wikitable" style="width: 100%;"
+{| class="wikitable"
 | colspan="4" | == Database maintenance coverage by database groups ==
 |-
-| style="width: 20%"| '''Databases'''
-| style="width: 20%"| '''Maintenance performed'''
-| style="width: 30%"| '''Filter to include Db'''
-| style="width: 30%"| '''Filter to exclude Db'''
+| '''Databases'''
+| '''Maintenance performed'''
+| '''Filter to include Db'''
+| '''Filter to exclude Db'''
 |-
 |All databases  
 |SQL Server logs recycling, SQL Agent log cleanup, backup history cleanup.  Keeps 30 days of  backup history, 30 days of SQL Server logs, which are recycled each day. 
@@ -31,13 +31,13 @@ General daily maintenance job is scheduled at 00:00 Am through an SQL Agent Job 
 
 The table below describes what maintenance is performed by the daily main maintenance job.
 
-{| class="wikitable" style="width: 100%; font-size: 14px;"
+{| class="wikitable"
 | colspan="4" | == Daily main maintenance job overview ==
 |-
-| style="width: 10%"| '''Task done'''
-| style="width: 10%"| '''When'''
-| style="width: 50%"| '''What to expect'''
-| style="width: 30%"| '''Notes'''
+| '''Task done'''
+| '''When'''
+| '''What to expect'''
+| '''Notes'''
 |-
 |SQL Server log recycling, backup and job history cleanup
 |Once daily when job starts
@@ -46,7 +46,7 @@ The table below describes what maintenance is performed by the daily main mainte
 |-
 |Removal of older database files
 |Once daily at maintenance time. (1st task) 
-|Removal applies to files following YourSqlDba naming convention for full backyp and transaction log backups
+|Removal applies to files following YourSqlDba naming convention for full backup and transaction log backups
 |Two separate parameters of YourSqlDba_DoMaint says how old must be full backups and log backup files
 |-
 |Integrity testing
@@ -75,7 +75,7 @@ MyDb_[2013-05-14_13h21m24_Tue]_logs.Trn
 |Error log recycling 
 |Once daily  at maintenance time|
 |Actual server log become an archive
-|YourSqlDba keeps 30 days of server logs which give 30 logs. Set by: EXEC xp_instance_regwrite N'HKEY_LOCAL_MACHINE', N'Software\Microsoft\MSSQLServer\MSSQLServer', N'NumErrorLogs', REG_DWORD, 31 
+|YourSqlDba keeps 30 days of server logs which give 30 logs. Set by: EXEC xp_instance_regwrite N'HKEY_LOCAL_MACHINE', N'Software\Microsoft\MSSQLServer<br/>\MSSQLServer', N'NumErrorLogs', REG_DWORD, 31 
 |-
 |Log History backup
 |Once daily  at maintenance time
