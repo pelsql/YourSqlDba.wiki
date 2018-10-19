@@ -108,4 +108,25 @@ MyDb_[2013-05-14_13h21m24_Tue]_logs.Trn
 |Done by: EXECUTE Msdb.dbo.sp_maintplan_delete_log
 |}
 
+Logs'backup Job.
+
+{| class="wikitable"
+| colspan="4" | == YourSQLDba_LogBackups ==
+|-
+| '''Task performed'''
+| '''When'''
+| '''To What'''
+| '''Results'''
+|-
+| Log backup
+| Every 15 minutes
+| .Trn files
+| Every log backup is append to the day's log backup file created when full maintenance ran.
+|-
+| Log file shrink
+| When log file expands beyond a size related to database files in a 40% ratio.
+| Computed size are added as following:  Real size for files of primary group, 1/10 for other.
+| Avoids frequents resizing, which fragment disk space.
+|}
+
 for more details your can go to https://onedrive.live.com/redir?resid=12C385255443C4ED%217080&authkey=%21AHNqPfcuRy83NzA&page=View&wd=target%28Introduction%20and%20download.one%7Cc7014943-14b8-4c1d-9ae7-429002e0759c%2FYourSqlDba%20Summary%20for%20DBAs%7Cccd72133-828b-4991-b959-931c4dff47a7%2F%29&wdorigin=703
