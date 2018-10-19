@@ -108,4 +108,4 @@ MyDb_[2013-05-14_13h21m24_Tue]_logs.Trn
 |Done by: EXECUTE Msdb.dbo.sp_maintplan_delete_log
 |}
 
-for more details your can go to https://onedrive.live.com/edit.aspx?cid=12c385255443c4ed&page=view&resid=12C385255443C4ED!7080&parId=12C385255443C4ED!8355&authkey=!AHNqPfcuRy83NzA&app=OneNote
+for more details your can go to https://onedrive.live.com/redir?resid=12C385255443C4ED%217080&authkey=%21AHNqPfcuRy83NzA&page=View&wd=target%28Introduction%20and%20download.one%7Cc7014943-14b8-4c1d-9ae7-429002e0759c%2FYourSqlDba%20Summary%20for%20DBAs%7Cccd72133-828b-4991-b959-931c4dff47a7%2F%29&wdorigin=703
