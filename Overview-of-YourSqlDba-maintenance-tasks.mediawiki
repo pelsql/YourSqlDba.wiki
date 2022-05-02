@@ -129,5 +129,5 @@ Logs'backup Job.
 | Avoids frequents resizing, which fragment disk space.
 |}
 
-**Everything about YourSqlDba** can be found in this **[One-Note Online documentation](https://tinyurl.com/YourSqlDba)**
-which doesn't requires no other thing than a browser to navigate. Here is a **[Quick start](https://tinyurl.com/YSDBAQuickStart)** documentation about what YourSqlDba does and how it works.  
+'''Everything about YourSqlDba''' can be found in this '''[https://tinyurl.com/YourSqlDba One-Note Online documentation]'''
+which doesn't requires no other thing than a browser to navigate. Here is a '''[https://tinyurl.com/YSDBAQuickStart Quick start]''' documentation about what YourSqlDba does and how it works.  
